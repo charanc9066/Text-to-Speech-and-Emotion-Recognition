@@ -7,6 +7,7 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 import pickle
 from sklearn.preprocessing import LabelEncoder  # Import LabelEncoder from sklearn
+import os
 
 # Cache the models to ensure they are loaded only once
 @st.cache_resource
@@ -18,8 +19,18 @@ def load_text_model(path):
     return load_model(path)
 
 # Load the emotion recognition models
-audio_model_path = 'my_model.keras'  # Ensure this file is in the same directory as this script
-text_model_path = 'Emotion_Recognition_Text_new.keras'  # Ensure this file is in the same directory as this script
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+audio_model_path = os.path.join(BASE_DIR, "my_model.keras")
+text_model_path = os.path.join(BASE_DIR, "Emotion_Recognition_Text_new.keras")
+tokenizer_path = os.path.join(BASE_DIR, "tokenizer.pkl")
+label_encoder_path = os.path.join(BASE_DIR, "label_encoder.pkl")
+
+st.write("Checking files:")
+st.write("Audio model exists:", os.path.exists(audio_model_path))
+st.write("Text model exists:", os.path.exists(text_model_path))
+st.write("Tokenizer exists:", os.path.exists(tokenizer_path))
+st.write("Label encoder exists:", os.path.exists(label_encoder_path))
 
 audio_model = load_audio_model(audio_model_path)
 text_model = load_text_model(text_model_path)
@@ -90,7 +101,7 @@ def predict_text_emotion(sentence, model, label_encoder, tokenizer):
 # Function to get text-to-speech with emotion
 def text_to_speech(text, emotion):
     #typecast_api_key = '__pltj5baABN9G47V2JRrbKpCSgqGgqwWhKUiCffjBKY5'  # Replace with your actual Typecast API key
-    typecast_api_key = '__pltGxD2tMfVJ8TbkFoce5JfhE5MYJChzVSC8QroSMiY'
+    typecast_api_key = '__pltEmwuubTFQrCFddgAUnDNymM5HfCXjD7pf2uafev2'
     headers = {'Authorization': f'Bearer {typecast_api_key}'}
 
     # Function to get the first actor
